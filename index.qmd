@@ -1,0 +1,102 @@
+---
+title: "Segundo REPORTE EN QUARTO"
+jupyter: python3
+author: "Yachay Tech "
+date: "25-09-2025"
+format: 
+    html:
+        embed-resources: true
+---
+
+#Titulo 1
+
+#Subtitulo 2
+
+
+
+```{python}
+import altair as alt
+
+import pandas as pd
+
+df = pd.read_csv("datos.csv")
+
+# Convertir fechas, fechas inválidas se vuelven NaT
+df['eventDate'] = pd.to_datetime(df['eventDate'], errors='coerce')
+
+# Eliminar filas con fechas inválidas (NaT)
+df = df.dropna(subset=['eventDate'])
+
+print(df.head())
+
+```
+
+
+Visualización de registros por familia (gráfico de barras)
+```{python}
+alt.Chart(df).mark_bar().encode(
+    x=alt.X('count()', title='Número de registros'),
+    y=alt.Y('family:N', sort='-x', title='Familia'),
+    tooltip=['family', 'count()']
+).properties(
+    title='Número de registros por familia',
+    width=400,
+    height=300
+)
+
+```
+
+Distribución temporal de registros (gráfico de líneas)
+```{python}
+df['eventDate'] = pd.to_datetime(df['eventDate'])
+
+alt.Chart(df).mark_line(point=True).encode(
+    x=alt.X('yearmonth(eventDate):T', title='Fecha'),
+    y=alt.Y('count()', title='Número de registros'),
+    tooltip=['yearmonth(eventDate):T', 'count()']
+).properties(
+    title='Registros por fecha',
+    width=500
+).interactive()
+
+
+```
+
+Gráfico de dispersión: Número de colecta vs. Número de catálogo
+```{python}
+alt.Chart(df).mark_circle(size=100).encode(
+    x='recordNumber:N',
+    y='catalogNumber:Q',
+    color='family:N',
+    tooltip=['recordNumber', 'catalogNumber', 'family', 'scientificName']
+).properties(
+    title='Relación entre número de colecta y número de catálogo',
+    width=500,
+    height=300
+).interactive()
+
+
+```
+
+Cantidad de especies provincia (gráfico de barras apiladas)
+```{python}
+alt.Chart(df).mark_bar().encode(
+    x=alt.X('count()', title='Número de registros'),
+    y=alt.Y('stateProvince:N', title='Provincia'),
+    color='country:N',
+    tooltip=['country', 'stateProvince', 'count()']
+).properties(
+    title='Registros por país y provincia',
+    width=400,
+    height=300
+)
+
+
+```
+
+
+###Subtitulo3
+
+-lista
+    -elemento 1
+    -elemento 2

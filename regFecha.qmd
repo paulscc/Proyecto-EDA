@@ -1,0 +1,32 @@
+---
+title: "fecha de recoleccion de datos (EDA)"
+format:
+  html:
+    code-fold: true
+    toc: true
+    number-sections: true
+    df-print: paged
+---
+
+```{python}
+import altair as alt
+import pandas as pd
+
+df = pd.read_csv("datos.csv")
+
+# Convertir fechas, fechas inválidas se vuelven NaT
+df['eventDate'] = pd.to_datetime(df['eventDate'], errors='coerce')
+
+# Eliminar filas con fechas inválidas (NaT)
+df = df.dropna(subset=['eventDate'])
+
+
+alt.Chart(df).mark_line(point=True).encode(
+    x=alt.X('yearmonth(eventDate):T', title='Fecha'),
+    y=alt.Y('count()', title='Número de registros'),
+    tooltip=[alt.Tooltip('yearmonth(eventDate):T', title='Fecha'), alt.Tooltip('count()', title='Número de registros')]
+).properties(
+    title='Registros por fecha',
+    width=500
+).interactive()
+```

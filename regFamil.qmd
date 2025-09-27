@@ -1,0 +1,36 @@
+---
+title: "Analisis por familia(EDA)"
+format:
+  html:
+    code-fold: true
+    toc: true
+    number-sections: true
+    df-print: paged
+---
+
+```{python}
+import altair as alt
+import pandas as pd
+
+df = pd.read_csv("datos.csv")
+
+# Convertir fechas, fechas inválidas se vuelven NaT
+df['eventDate'] = pd.to_datetime(df['eventDate'], errors='coerce')
+
+# Eliminar filas con fechas inválidas (NaT)
+df = df.dropna(subset=['eventDate'])
+
+
+
+
+alt.Chart(df).mark_bar().encode(
+    x=alt.X('count()', title='Número de registros'),
+    y=alt.Y('stateProvince:N', sort=alt.EncodingSortField(field='count()', op='sum', order='descending'), title='Provincia'),
+    color='country:N',
+    tooltip=['country', 'stateProvince', 'count()']
+).properties(
+    title='Registros por país y provincia',
+    width=400,
+    height=300
+)
+```

@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: docs 
+  
+website:
+  title: "Machine Learning"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: eda.qmd
+        text: EDA
+      - href: regFamil.qmd
+        text: Registros por familia
+      - href: regFecha.qmd
+        text: por Fecha
+      - href: porProvinci.qmd
+        text: Registros por provincia
+ 
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    fig-align: center
+    df-print: paged
+
+jupyter:
+  kernelspec:
+    name: ml1
+    language: python
+    display_name: "Python (ml1)"
+ 
